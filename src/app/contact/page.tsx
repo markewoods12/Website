@@ -48,10 +48,10 @@ export default function ContactPage() {
                 Email
               </p>
               <a
-                href="mailto:hello@markewoods.com"
+                href="mailto:contact.markewoods@gmail.com"
                 className="text-foreground transition-colors hover:text-accent"
               >
-                hello@markewoods.com
+                contact.markewoods@gmail.com
               </a>
             </div>
             <div>

@@ -3,7 +3,7 @@
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
-const CONTACT_EMAIL = "hello@markewoods.com";
+const CONTACT_EMAIL = "contact.markewoods@gmail.com";
 const subjects = ["General", "Speaking", "Advisory", "Press"];
 
 function ContactFormInner() {

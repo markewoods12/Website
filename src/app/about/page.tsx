@@ -18,14 +18,24 @@ const convictions = [
 
 const experience = [
   {
+    title: "Chief Product Officer",
+    company: "Bullish",
+    companyUrl: "https://bullish.com",
+    irUrl: "https://bullish.com/investors",
+    location: "Radford, VA (remote)",
+    period: "From Jan 2027",
+    description:
+      "Leads the Product Management and Product Design organizations across Bullish Group.",
+  },
+  {
     title: "Head of Product",
     company: "Bullish",
     companyUrl: "https://bullish.com",
     irUrl: "https://bullish.com/investors",
     location: "Radford, VA (remote)",
-    period: "Jan 2022 — Present",
+    period: "Jan 2022 — Dec 2026",
     description:
-      "Responsible for the Product Management and Product Design organizations across all of Bullish Group — Bullish Exchange, CoinDesk Media, CoinDesk Data, and CoinDesk Indices. Led the product organization through the exchange's NYSE IPO in August 2025 ($BLSH).",
+      "Led the Product Management and Product Design organizations across all of Bullish Group — Bullish Exchange, CoinDesk Media, CoinDesk Data, and CoinDesk Indices — including through the exchange's NYSE IPO in August 2025 ($BLSH).",
   },
   {
     title: "Vice President, Product Management",
