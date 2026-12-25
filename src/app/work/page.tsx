@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/data/projects";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Work",
   description:
     "Product leadership at scale — from a regulated digital asset exchange to the world's most trusted crypto media brand.",
-};
+  path: "/work",
+});
 
 export default function WorkPage() {
   const leadership = projects.filter((p) => p.section === "leadership");

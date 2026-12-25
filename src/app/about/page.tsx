@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About",
   description:
-    "Mark Woods — Head of Product at Bullish. 15+ years at the intersection of finance, technology, and digital assets.",
-};
+    "Mark Woods — Chief Product Officer at Bullish. 15+ years at the intersection of finance, technology, and digital assets.",
+  path: "/about",
+});
 
 const convictions = [
   "Regulated industries can move fast — the constraint is usually culture, not compliance.",
@@ -68,7 +69,7 @@ export default function AboutPage() {
         </div>
         <div className="space-y-4 text-base leading-relaxed text-muted max-w-2xl">
           <p>
-            I&apos;m Mark Woods — Head of Product at Bullish, based in Radford, Virginia.
+            I&apos;m Mark Woods — Chief Product Officer at Bullish, based in Radford, Virginia.
           </p>
           <p>
             I lead Product Management and Product Design across the full breadth of Bullish Group:

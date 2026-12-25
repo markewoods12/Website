@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans, DM_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { pageMetadata, SITE_TITLE } from "@/lib/metadata";
 import "./globals.css";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -24,38 +26,16 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
+  ...pageMetadata({
+    title: SITE_TITLE,
+    description:
+      "Mark Woods is Chief Product Officer at Bullish, leading product across Bullish Exchange and CoinDesk.",
+    path: "/",
+  }),
+  // Each page sets its own canonical URL; the home page sets "/".
+  alternates: undefined,
   metadataBase: new URL("https://www.markewoods.com"),
-  title: {
-    default: "Mark Woods — Head of Product",
-    template: "%s | Mark Woods",
-  },
-  description:
-    "Mark Woods — Head of Product at Bullish. Leading product strategy across digital asset exchange, CoinDesk Media, CoinDesk Data, and CoinDesk Indices.",
-  openGraph: {
-    title: "Mark Woods — Head of Product",
-    description:
-      "Leading product strategy at the intersection of finance and technology. CPO @ Bullish.",
-    url: "https://www.markewoods.com",
-    siteName: "Mark Woods",
-    images: [
-      {
-        url: "/WoodsHeadshots-24.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Mark Woods — Head of Product",
-      },
-    ],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: "@markewoods12",
-    creator: "@markewoods12",
-    title: "Mark Woods — Head of Product",
-    description:
-      "CPO @ Bullish. Leading product at the intersection of finance and technology.",
-    images: ["/WoodsHeadshots-24.jpg"],
-  },
+  title: { default: SITE_TITLE, template: "%s | Mark Woods" },
 };
 
 export default function RootLayout({

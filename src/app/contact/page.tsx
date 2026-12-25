@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import ContactForm from "./ContactForm";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
   description: "Get in touch with Mark Woods.",
-};
+  path: "/contact",
+});
 
 const socials = [
   { label: "GitHub", href: "https://github.com/markewoods12" },

@@ -11,7 +11,7 @@ export default function Footer() {
               Mark <span className="text-accent">Woods</span>
             </p>
             <p className="font-mono text-[11px] tracking-widest uppercase text-muted mb-1">
-              Head of Product @ Bullish · Building at the intersection of finance and technology
+              Chief Product Officer @ Bullish · Building at the intersection of finance and technology
             </p>
             <p className="font-mono text-[10px] tracking-widest uppercase text-muted/50">
               &copy; {new Date().getFullYear()} · All rights reserved

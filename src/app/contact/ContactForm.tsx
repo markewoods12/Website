@@ -3,6 +3,7 @@
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
+const CONTACT_EMAIL = "hello@markewoods.com";
 const subjects = ["General", "Speaking", "Advisory", "Press"];
 
 function ContactFormInner() {
@@ -11,46 +12,18 @@ function ContactFormInner() {
   const [subject, setSubject] = useState(
     subjects.includes(defaultSubject) ? defaultSubject : "General"
   );
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [opened, setOpened] = useState(false);
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  // The site is a static export with no mail backend, so the form hands the
+  // message to the visitor's own email app.
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("submitting");
-    const form = e.currentTarget;
-    const data = new FormData(form);
-
-    try {
-      const res = await fetch("https://formspree.io/f/xform", {
-        method: "POST",
-        body: data,
-        headers: { Accept: "application/json" },
-      });
-      if (res.ok) {
-        setStatus("success");
-        form.reset();
-      } else {
-        setStatus("error");
-      }
-    } catch {
-      setStatus("error");
-    }
-  }
-
-  if (status === "success") {
-    return (
-      <div className="border border-accent/30 bg-accent/5 rounded-sm p-6">
-        <p className="font-heading italic text-foreground text-lg mb-2">Message sent.</p>
-        <p className="text-sm text-muted">
-          Thanks for reaching out. I&apos;ll get back to you as soon as I can.
-        </p>
-        <button
-          onClick={() => setStatus("idle")}
-          className="font-mono text-[10px] tracking-widest uppercase text-accent/70 hover:text-accent transition-colors mt-4 block"
-        >
-          Send another →
-        </button>
-      </div>
-    );
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get("name"));
+    const mailSubject = encodeURIComponent(`[${subject}] Message from ${name}`);
+    const body = encodeURIComponent(`${data.get("message")}\n\n${name}`);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${body}`;
+    setOpened(true);
   }
 
   return (
@@ -69,22 +42,6 @@ function ContactFormInner() {
           required
           className="w-full border border-border bg-card rounded-sm px-4 py-3 text-sm text-foreground placeholder-muted/30 outline-none transition-colors focus:border-accent/50"
           placeholder="Your name"
-        />
-      </div>
-      <div>
-        <label
-          htmlFor="email"
-          className="font-mono text-[10px] tracking-widest uppercase text-muted mb-2 block"
-        >
-          Email
-        </label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          required
-          className="w-full border border-border bg-card rounded-sm px-4 py-3 text-sm text-foreground placeholder-muted/30 outline-none transition-colors focus:border-accent/50"
-          placeholder="you@example.com"
         />
       </div>
       <div>
@@ -125,19 +82,17 @@ function ContactFormInner() {
         />
       </div>
 
-      {status === "error" && (
-        <p className="font-mono text-[10px] tracking-wider uppercase text-red-400">
-          Something went wrong. Please try again or email hello@markewoods.com directly.
-        </p>
-      )}
-
       <button
         type="submit"
-        disabled={status === "submitting"}
-        className="font-mono text-[11px] tracking-widest uppercase px-8 py-3 bg-accent text-background rounded-sm font-medium transition-all duration-200 hover:bg-accent-light disabled:opacity-50 disabled:cursor-not-allowed"
+        className="font-mono text-[11px] tracking-widest uppercase px-8 py-3 bg-accent text-background rounded-sm font-medium transition-all duration-200 hover:bg-accent-light"
       >
-        {status === "submitting" ? "Sending…" : "Send Message"}
+        Open in email app
       </button>
+      <p role="status" className="text-sm text-muted">
+        {opened
+          ? `Your email app should now have a draft ready to send. If nothing opened, write to ${CONTACT_EMAIL}.`
+          : "This opens a draft in your email app for you to send."}
+      </p>
     </form>
   );
 }

@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import BlogPostCard from "@/components/BlogPostCard";
 import { getAllPosts } from "@/lib/blog";
 import Image from "next/image";
 import Link from "next/link";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const latestPosts = getAllPosts().slice(0, 3);
@@ -17,7 +20,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-0">
             <div className="relative h-64 md:h-auto">
               <Image
-                src="/Bullish-OB-Photo--20250813-CC-PRESS-70.jpg"
+                src="/images/ipo-opening-bell.webp"
                 alt="Bullish NYSE Opening Bell"
                 fill
                 className="object-cover"
@@ -81,7 +84,7 @@ export default function Home() {
             the messy reality of building products that actually work.&rdquo;
           </blockquote>
           <p className="text-base leading-relaxed text-muted mb-6 max-w-2xl">
-            Head of Product at Bullish. Former Block.one. The path ran through enterprise software,
+            Chief Product Officer at Bullish. Former Block.one. The path ran through enterprise software,
             clinical research, blockchain infrastructure, and the early days of institutional-grade
             crypto — before landing here, building the exchange that went public on the NYSE in
             August 2025.
@@ -92,46 +95,6 @@ export default function Home() {
           >
             Read more →
           </Link>
-        </div>
-      </section>
-
-      {/* Newsletter CTA */}
-      <section className="mx-auto max-w-6xl px-6 py-14">
-        <div className="border border-border bg-card rounded-sm p-8">
-          <div className="max-w-xl mx-auto text-center">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-accent/60 block mb-4">
-              03
-            </span>
-            <h2 className="font-heading text-4xl italic text-foreground mb-4">
-              Think Better About What You&apos;re Building
-            </h2>
-            <p className="text-base text-muted mb-8 leading-relaxed">
-              I write about digital assets, AI-powered product management, and what it takes to
-              ship products in regulated industries. Twice a month. No fluff, no sponsored content.
-            </p>
-            <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-6">
-              <input
-                type="email"
-                placeholder="your@email.com"
-                className="flex-1 border border-border bg-background rounded-sm px-4 py-3 text-sm text-foreground placeholder-muted/40 outline-none transition-colors focus:border-accent/50"
-              />
-              <button
-                type="submit"
-                className="font-mono text-[11px] tracking-widest uppercase px-6 py-3 bg-accent text-background rounded-sm font-medium transition-all duration-200 hover:bg-accent-light whitespace-nowrap"
-              >
-                Subscribe
-              </button>
-            </form>
-            <p className="font-mono text-[10px] tracking-wider uppercase text-muted/50">
-              Or{" "}
-              <Link
-                href="/contact"
-                className="text-accent/70 hover:text-accent transition-colors"
-              >
-                reach out directly →
-              </Link>
-            </p>
-          </div>
         </div>
       </section>
     </>
