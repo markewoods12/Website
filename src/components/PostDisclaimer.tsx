@@ -13,14 +13,14 @@ export default function PostDisclaimer({ variant = "standard" }: PostDisclaimerP
       : "The views expressed in this post are my own and do not represent those of Bullish Group or any of its affiliates. I may hold positions in digital assets mentioned. This is not investment advice.";
 
   return (
-    <aside className="mt-16 border-t border-border pt-8">
-      <p className="font-mono text-[9px] tracking-wider uppercase text-muted/50 leading-relaxed">
+    <aside className="mt-14 bg-mist p-6">
+      <p className="text-base leading-normal">
         {text}{" "}
         <Link
           href="/disclaimer"
-          className="text-muted/70 hover:text-accent/70 transition-colors underline underline-offset-2"
+          className="link"
         >
-          Full disclaimer →
+          Full disclaimer
         </Link>
       </p>
     </aside>

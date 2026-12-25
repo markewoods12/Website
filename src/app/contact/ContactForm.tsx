@@ -31,7 +31,7 @@ function ContactFormInner() {
       <div>
         <label
           htmlFor="name"
-          className="font-mono text-[10px] tracking-widest uppercase text-muted mb-2 block"
+          className="mb-2 block font-semibold"
         >
           Name
         </label>
@@ -40,14 +40,14 @@ function ContactFormInner() {
           id="name"
           name="name"
           required
-          className="w-full border border-border bg-card rounded-sm px-4 py-3 text-sm text-foreground placeholder-muted/30 outline-none transition-colors focus:border-accent/50"
+          className="w-full border border-foreground/60 bg-white px-4 py-3 text-lg placeholder:text-muted"
           placeholder="Your name"
         />
       </div>
       <div>
         <label
           htmlFor="subject"
-          className="font-mono text-[10px] tracking-widest uppercase text-muted mb-2 block"
+          className="mb-2 block font-semibold"
         >
           Subject
         </label>
@@ -56,7 +56,7 @@ function ContactFormInner() {
           name="subject"
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
-          className="w-full border border-border bg-card rounded-sm px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-accent/50 appearance-none cursor-pointer"
+          className="w-full border border-foreground/60 bg-white px-4 py-3 text-lg placeholder:text-muted"
         >
           {subjects.map((s) => (
             <option key={s} value={s}>
@@ -68,7 +68,7 @@ function ContactFormInner() {
       <div>
         <label
           htmlFor="message"
-          className="font-mono text-[10px] tracking-widest uppercase text-muted mb-2 block"
+          className="mb-2 block font-semibold"
         >
           Message
         </label>
@@ -77,18 +77,18 @@ function ContactFormInner() {
           name="message"
           rows={6}
           required
-          className="w-full border border-border bg-card rounded-sm px-4 py-3 text-sm text-foreground placeholder-muted/30 outline-none transition-colors focus:border-accent/50 resize-none"
+          className="w-full border border-foreground/60 bg-white px-4 py-3 text-lg placeholder:text-muted resize-y"
           placeholder="What's on your mind?"
         />
       </div>
 
       <button
         type="submit"
-        className="font-mono text-[11px] tracking-widest uppercase px-8 py-3 bg-accent text-background rounded-sm font-medium transition-all duration-200 hover:bg-accent-light"
+        className="cursor-pointer bg-accent px-7 py-3.5 font-semibold text-white hover:bg-foreground"
       >
         Open in email app
       </button>
-      <p role="status" className="text-sm text-muted">
+      <p role="status" className="text-base text-muted">
         {opened
           ? `Your email app should now have a draft ready to send. If nothing opened, write to ${CONTACT_EMAIL}.`
           : "This opens a draft in your email app for you to send."}

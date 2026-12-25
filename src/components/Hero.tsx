@@ -1,97 +1,24 @@
-import Link from "next/link";
 import Image from "next/image";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[70vh] flex-col items-center justify-center overflow-hidden px-6 text-center">
-      {/* Ambient glow */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 75% 50% at 50% -5%, rgba(232, 167, 58, 0.11) 0%, transparent 65%)",
-        }}
-      />
-      {/* Dot grid texture */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.025]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, #f2ede4 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
-
-      <div className="relative flex flex-col items-center">
-        {/* Headshot */}
-        <div
-          className="mb-8 animate-fade-up"
-          style={{ animationDelay: "0ms" }}
-        >
-          <div
-            className="relative h-40 w-40 md:h-48 md:w-48 rounded-full overflow-hidden border-2 border-accent/30 mx-auto"
-            style={{
-              boxShadow: "0 0 40px rgba(232, 167, 58, 0.15), 0 0 0 1px rgba(232, 167, 58, 0.08)",
-            }}
-          >
-            <Image
-              src="/images/mark-woods.webp"
-              alt="Mark Woods"
-              fill
-              sizes="(max-width: 768px) 160px, 192px"
-              quality={95}
-              className="object-cover object-top"
-              priority
-              unoptimized
-            />
-          </div>
-        </div>
-
-        <p
-          className="font-mono mb-8 text-[12px] tracking-[0.15em] sm:text-[13px] sm:tracking-[0.3em] text-accent uppercase animate-fade-up"
-          style={{ animationDelay: "80ms" }}
-        >
-          Chief Product Officer · Bullish
+    <section className="wrap flex flex-wrap items-end gap-x-16 gap-y-10 pt-8 pb-12 md:pt-20 md:pb-20">
+      <div className="min-w-0 flex-[999_1_min(100%,560px)]">
+        <h1 className="title-lg max-w-[13ch]">I bridge the technical and non&#8209;technical worlds.</h1>
+        <p className="mt-8 max-w-[36em] text-[clamp(19px,1.7vw,23px)] leading-normal">
+          I&apos;m Mark Woods, Chief Product Officer at Bullish. I lead product management and
+          product design across Bullish Exchange and CoinDesk.
         </p>
-
-        <h1
-          className="mb-8 font-heading leading-[0.88] tracking-tight animate-fade-up"
-          style={{
-            fontSize: "clamp(4.5rem, 14vw, 11rem)",
-            animationDelay: "160ms",
-          }}
-        >
-          <span className="block italic text-foreground">Mark</span>
-          <span className="block italic text-accent">Woods</span>
-        </h1>
-
-        <p
-          className="mb-10 max-w-xl mx-auto text-base leading-relaxed text-muted animate-fade-up"
-          style={{ animationDelay: "260ms" }}
-        >
-          I&apos;ve spent nearly 20 years working in finance and technology. Now I run product at
-          Bullish, the digital asset exchange that went public on the NYSE in August 2025. I write about what
-          I&apos;m learning.
-        </p>
-
-        <div
-          className="flex gap-3 justify-center flex-wrap animate-fade-up"
-          style={{ animationDelay: "360ms" }}
-        >
-          <Link
-            href="/writing"
-            className="font-mono text-[11px] tracking-widest uppercase px-7 py-3 bg-accent text-background rounded-sm font-medium transition-all duration-200 hover:bg-accent-light"
-          >
-            Read my writing →
-          </Link>
-          <Link
-            href="/now"
-            className="font-mono text-[11px] tracking-widest uppercase px-7 py-3 border border-border text-muted rounded-sm font-medium transition-all duration-200 hover:border-accent/40 hover:text-foreground"
-          >
-            What I&apos;m Doing Now
-          </Link>
-        </div>
       </div>
+      <Image
+        src="/images/mark-woods-portrait.webp"
+        alt="Mark Woods"
+        width={800}
+        height={1000}
+        className="aspect-[4/5] min-w-0 max-w-[380px] flex-[1_1_280px] object-cover"
+        priority
+        unoptimized
+      />
     </section>
   );
 }

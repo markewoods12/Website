@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
-import ProjectCard from "@/components/ProjectCard";
+import BandRow from "@/components/BandRow";
+import PageHeader from "@/components/PageHeader";
+import Section from "@/components/Section";
 import { projects } from "@/data/projects";
 
 export const metadata = pageMetadata({
@@ -12,48 +14,46 @@ export const metadata = pageMetadata({
 
 export default function WorkPage() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-24">
-      <div className="mb-16 border-b border-border pb-12">
-        <span className="font-mono text-[10px] tracking-widest uppercase text-accent/60 block mb-4">
-          Work
-        </span>
-        <h1
-          className="font-heading italic text-foreground"
-          style={{ fontSize: "clamp(3rem, 8vw, 5rem)", lineHeight: "0.95" }}
-        >
-          What I&apos;ve Built
-        </h1>
-        <p className="text-base leading-relaxed text-muted mt-6 max-w-2xl">
+    <>
+      <PageHeader title={<>What I&apos;ve Built</>}>
+        <p>
           The products I&apos;ve led, from a regulated digital asset exchange to a crypto media brand.
         </p>
-      </div>
+      </PageHeader>
 
-      {/* Product Leadership */}
-      <section className="mb-20">
-        <div className="flex items-center gap-4 mb-8 border-b border-border pb-4">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-accent/40">01</span>
-          <h2 className="font-heading text-2xl italic text-foreground">Product Leadership</h2>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          {projects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
-          ))}
-        </div>
-      </section>
-
-      {/* Personal Projects */}
       <section>
-        <div className="flex items-center gap-4 mb-8 border-b border-border pb-4">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-accent/40">02</span>
-          <h2 className="font-heading text-2xl italic text-foreground">Personal Projects</h2>
-        </div>
-        <Link
-          href="/projects"
-          className="font-mono text-[11px] tracking-widest uppercase text-accent transition-colors hover:text-accent-light"
-        >
-          In the works →
-        </Link>
+        <h2 className="title-md wrap mb-8">Product Leadership</h2>
+        <ul>
+          {projects.map((project) => (
+            <BandRow
+              key={project.title}
+              label={
+                <h3 className="text-[clamp(26px,2.6vw,36px)] leading-tight font-semibold tracking-[-0.015em]">
+                  {project.title}
+                </h3>
+              }
+            >
+              <p className="text-xl leading-[1.55]">{project.description}</p>
+              <p className="mt-4 text-base text-muted">{project.tech.join(", ")}</p>
+              {project.live && (
+                <p className="mt-4">
+                  <a href={project.live} target="_blank" rel="noopener noreferrer" className="link">
+                    Visit {project.title}
+                  </a>
+                </p>
+              )}
+            </BandRow>
+          ))}
+        </ul>
       </section>
-    </div>
+
+      <Section title="Personal Projects">
+        <p className="text-xl">
+          <Link href="/projects" className="link">
+            In the works
+          </Link>
+        </p>
+      </Section>
+    </>
   );
 }

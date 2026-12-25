@@ -1,51 +1,44 @@
 import Link from "next/link";
-import type { BlogPostMeta } from "@/lib/blog";
+import { formatDate, type BlogPostMeta } from "@/lib/blog";
 
-export default function BlogPostCard({ post }: { post: BlogPostMeta }) {
-  return (
-    <Link href={`/writing/${post.slug}`} className="group block">
-      <article className="border border-border bg-card rounded-sm p-6 transition-all duration-300 hover:border-accent/25 hover:bg-card-hover">
-        {/* Expanding accent line on hover */}
-        <div className="mb-5 h-px w-0 bg-accent transition-all duration-500 group-hover:w-full" />
-
-        <div className="flex items-center gap-3 mb-3">
-          {post.pinned && (
-            <>
-              <span className="font-mono text-[9px] tracking-wider uppercase px-2 py-0.5 text-accent border border-accent/30 bg-accent/10">
-                Featured
-              </span>
-              <span className="text-border">·</span>
-            </>
-          )}
-          <time className="font-mono text-[10px] tracking-wider uppercase text-muted">
-            {post.date}
-          </time>
-          {post.readingTime && (
-            <>
-              <span className="text-border">·</span>
-              <span className="font-mono text-[10px] tracking-wider uppercase text-muted">
-                {post.readingTime}
-              </span>
-            </>
-          )}
-        </div>
-
-        <h3 className="font-heading italic text-lg text-foreground mb-2 transition-colors duration-200 group-hover:text-accent-light">
+export default function BlogPostCard({
+  post,
+  compact = false,
+}: {
+  post: BlogPostMeta;
+  /** Title and date only. */
+  compact?: boolean;
+}) {
+  if (compact) {
+    return (
+      <Link
+        href={`/writing/${post.slug}`}
+        className="group flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 py-4"
+      >
+        <h3 className="text-[clamp(21px,2vw,27px)] leading-snug font-medium underline-offset-[0.2em] group-hover:text-accent group-hover:underline">
           {post.title}
         </h3>
-        <p className="text-sm leading-relaxed text-muted mb-5">
-          {post.excerpt}
-        </p>
+        <time dateTime={post.date} className="text-base">
+          {formatDate(post.date)}
+        </time>
+      </Link>
+    );
+  }
 
-        <div className="flex flex-wrap gap-1.5">
-          {post.tags.map((tag) => (
-            <span
-              key={tag}
-              className="font-mono text-[10px] tracking-wider uppercase px-2 py-0.5 text-accent border border-accent/20 bg-accent/5"
-            >
-              {tag}
-            </span>
-          ))}
+  return (
+    <Link href={`/writing/${post.slug}`} className="group block py-7">
+      <article className="grid gap-x-16 gap-y-3 lg:grid-cols-[340px_minmax(0,1fr)]">
+        <p className="text-base text-muted">
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
+          {post.readingTime && <span className="block">{post.readingTime}</span>}
+          {post.pinned && <span className="block font-semibold text-accent">Featured</span>}
+        </p>
+        <div className="max-w-[40em]">
+          <h2 className="text-[clamp(25px,2.6vw,36px)] leading-tight font-semibold tracking-[-0.015em] underline-offset-[0.15em] group-hover:text-accent group-hover:underline">
+            {post.title}
+          </h2>
+          <p className="mt-3">{post.excerpt}</p>
+          <p className="mt-3 text-base text-muted">{post.tags.join(", ")}</p>
         </div>
       </article>
     </Link>

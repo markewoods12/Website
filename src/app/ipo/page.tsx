@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
+import PageHeader from "@/components/PageHeader";
 
 export const metadata = pageMetadata({
   title: "Bullish NYSE IPO",
@@ -34,60 +35,39 @@ const photos = [
 
 export default function IPOPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16">
-      {/* Header */}
-      <div className="mb-12 border-b border-border pb-8">
-        <span className="font-mono text-[10px] tracking-widest uppercase text-accent/60 block mb-4">
-          August 13, 2025
-        </span>
-        <h1
-          className="font-heading italic text-foreground mb-4"
-          style={{ fontSize: "clamp(2.5rem, 7vw, 4.5rem)", lineHeight: "0.95" }}
-        >
-          The Day Bullish<br />
-          <span className="text-accent">Went Public</span>
-        </h1>
-        <p className="text-base text-muted leading-relaxed max-w-2xl mt-6">
-          On August 13, 2025, Bullish listed on the New York Stock Exchange
-          under ticker <span className="text-accent font-mono">$BLSH</span>, and the
-          team gathered at 11 Wall Street to ring the Opening Bell. These photos are from that day.
+    <>
+      <PageHeader title="The Day Bullish Went Public">
+        <p>
+          On August 13, 2025, Bullish listed on the New York Stock Exchange under ticker $BLSH, and
+          the team gathered at 11 Wall Street to ring the Opening Bell. These photos are from that
+          day.
         </p>
-      </div>
+      </PageHeader>
 
-      {/* Photo Grid */}
-      <div className="space-y-6">
-        {photos.map((photo, i) => (
-          <div key={i} className="group">
-            <div className="relative w-full overflow-hidden rounded-sm border border-border bg-card">
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={1200}
-                height={800}
-                quality={90}
-                className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                unoptimized
-              />
-            </div>
-            <p className="font-mono text-[11px] tracking-wider text-muted/70 mt-3 pl-1">
-              {photo.caption}
-            </p>
-          </div>
+      <div className="space-y-10 md:space-y-16">
+        {photos.map((photo) => (
+          <figure key={photo.src}>
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              width={1200}
+              height={800}
+              className="h-auto w-full"
+              unoptimized
+            />
+            <figcaption className="wrap pt-3">{photo.caption}</figcaption>
+          </figure>
         ))}
       </div>
 
-      {/* Closing */}
-      <div className="mt-12 pt-8 border-t border-border text-center">
-        <p className="text-sm text-muted leading-relaxed max-w-lg mx-auto mb-6">
-          I&apos;m proud to lead product for this team.
+      <div className="wrap py-14 md:py-24">
+        <p className="title-md max-w-[18ch]">I&apos;m proud to lead product for this team.</p>
+        <p className="mt-6">
+          <Link href="/" className="link">
+            Back home
+          </Link>
         </p>
-        <Link
-          href="/"
-          className="font-mono text-[11px] tracking-widest uppercase text-accent/70 hover:text-accent transition-colors"
-        >
-          ← Back home
-        </Link>
       </div>
-    </div>
+    </>
   );
 }

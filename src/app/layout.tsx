@@ -1,27 +1,13 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans, DM_Mono } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { pageMetadata, SITE_TITLE } from "@/lib/metadata";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const jakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const dmMono = DM_Mono({
-  variable: "--font-dm-mono",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
   display: "swap",
 });
 
@@ -45,11 +31,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${fraunces.variable} ${jakartaSans.variable} ${dmMono.variable} antialiased`}
-      >
+      <body className={`${schibsted.variable} antialiased`}>
         <Navbar />
-        <main className="min-h-screen pt-20">{children}</main>
+        <main className="min-h-[60vh]">{children}</main>
         <Footer />
       </body>
     </html>

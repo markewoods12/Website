@@ -1,5 +1,8 @@
 import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
+import BandRow from "@/components/BandRow";
+import PageHeader from "@/components/PageHeader";
+import Section from "@/components/Section";
 
 export const metadata = pageMetadata({
   title: "Speaking",
@@ -38,69 +41,45 @@ const topics = [
 
 export default function SpeakingPage() {
   return (
-    <div className="mx-auto max-w-4xl px-6 py-24">
-      <div className="mb-16 border-b border-border pb-12">
-        <span className="font-mono text-[10px] tracking-widest uppercase text-accent/60 block mb-4">
-          Speaking
-        </span>
-        <h1
-          className="font-heading italic text-foreground"
-          style={{ fontSize: "clamp(3rem, 8vw, 5rem)", lineHeight: "0.95" }}
-        >
-          Speaking
-        </h1>
-        <p className="text-base leading-relaxed text-muted mt-6 max-w-2xl">
+    <>
+      <PageHeader title="Speaking">
+        <p>
           I speak about digital assets, product management in regulated industries, how AI is changing
           product teams, and building product organizations. The talks come from my own work, and I
           leave out the buzzwords.
         </p>
-      </div>
+      </PageHeader>
 
-      {/* Topics */}
-      <section className="mb-20">
-        <div className="flex items-center gap-4 mb-8 border-b border-border pb-4">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-accent/40">01</span>
-          <h2 className="font-heading text-2xl italic text-foreground">Topics</h2>
-        </div>
-        <div className="space-y-0">
-          {topics.map((topic, i) => (
-            <div key={i} className="border-b border-border py-8 last:border-b-0">
-              <h3 className="font-heading text-xl italic text-foreground mb-3">{topic.title}</h3>
-              <p className="text-sm leading-relaxed text-muted max-w-2xl">{topic.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Booking CTA */}
-      <section className="mb-20">
-        <div className="border border-border bg-card rounded-sm p-8">
-          <h2 className="font-heading text-2xl italic text-foreground mb-3">
-            Invite Me to Speak
-          </h2>
-          <p className="text-sm leading-relaxed text-muted mb-6">
-            I speak at conferences, company offsites, and private events. If you&apos;d
-            like me to talk about one of these topics, or something close to it, get in touch.
-          </p>
-          <Link
-            href="/contact?subject=Speaking"
-            className="inline-block font-mono text-[11px] tracking-widest uppercase px-7 py-3 bg-accent text-background rounded-sm font-medium transition-all duration-200 hover:bg-accent-light"
-          >
-            Get in touch →
-          </Link>
-        </div>
-      </section>
-
-      {/* Past appearances */}
       <section>
-        <div className="flex items-center gap-4 mb-8 border-b border-border pb-4">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-accent/40">02</span>
-          <h2 className="font-heading text-2xl italic text-foreground">Past Appearances</h2>
-        </div>
-        <p className="font-mono text-[10px] tracking-wider uppercase text-muted/50">
-          Coming soon.
-        </p>
+        <h2 className="title-md wrap mb-8">Topics</h2>
+        <ul>
+          {topics.map((topic) => (
+            <BandRow
+              key={topic.title}
+              label={<h3 className="text-2xl leading-tight font-semibold">{topic.title}</h3>}
+            >
+              <p>{topic.description}</p>
+            </BandRow>
+          ))}
+        </ul>
       </section>
-    </div>
+
+      <Section title="Invite Me to Speak">
+        <p className="text-xl leading-[1.55]">
+          I speak at conferences, company offsites, and private events. If you&apos;d like me to talk
+          about one of these topics, or something close to it, get in touch.
+        </p>
+        <Link
+          href="/contact?subject=Speaking"
+          className="mt-7 inline-block bg-accent px-7 py-3.5 font-semibold text-white hover:bg-foreground"
+        >
+          Get in touch
+        </Link>
+      </Section>
+
+      <Section title="Past Appearances">
+        <p className="text-xl">Coming soon.</p>
+      </Section>
+    </>
   );
 }

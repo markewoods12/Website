@@ -1,53 +1,38 @@
 import Link from "next/link";
 import SiteDisclaimer from "./SiteDisclaimer";
 
+const EMAIL = "contact.markewoods@gmail.com";
+const linkStyle = "py-2.5 underline underline-offset-[0.2em] hover:decoration-2";
+
 export default function Footer() {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 py-12">
-        <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-          <div>
-            <p className="font-heading text-xl italic text-foreground mb-1">
-              Mark <span className="text-accent">Woods</span>
-            </p>
-            <p className="font-mono text-[11px] tracking-widest uppercase text-muted mb-1">
-              Chief Product Officer @ Bullish
-            </p>
-            <p className="font-mono text-[10px] tracking-widest uppercase text-muted/50">
-              &copy; {new Date().getFullYear()} · All rights reserved
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-6">
-            {[
-              { href: "https://github.com/markewoods12", label: "GitHub" },
-              { href: "https://linkedin.com/in/mark-e-woods", label: "LinkedIn" },
-              { href: "https://x.com/markewoods12", label: "X" },
-            ].map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-[11px] tracking-widest uppercase text-muted transition-colors hover:text-foreground"
-              >
-                {social.label}
-              </a>
-            ))}
-            <Link
-              href="/contact"
-              className="font-mono text-[11px] tracking-widest uppercase text-muted transition-colors hover:text-foreground"
-            >
-              Contact
-            </Link>
-            <Link
-              href="/disclaimer"
-              className="font-mono text-[11px] tracking-widest uppercase text-muted transition-colors hover:text-foreground"
-            >
-              Disclaimer
-            </Link>
-          </div>
-        </div>
+    <footer className="on-dark wrap bg-foreground py-12 text-white md:py-20">
+      <h2 className="title-md">Get in Touch</h2>
+      <p className="mt-4 text-[clamp(18px,2vw,26px)] wrap-anywhere">
+        <a href={`mailto:${EMAIL}`} className="underline underline-offset-[0.2em] hover:decoration-2">
+          {EMAIL}
+        </a>
+      </p>
+      <div className="mt-3 flex flex-wrap gap-x-7">
+        <a href="https://linkedin.com/in/mark-e-woods" target="_blank" rel="noopener noreferrer" className={linkStyle}>
+          LinkedIn
+        </a>
+        <a href="https://x.com/markewoods12" target="_blank" rel="noopener noreferrer" className={linkStyle}>
+          X
+        </a>
+        <a href="https://github.com/markewoods12" target="_blank" rel="noopener noreferrer" className={linkStyle}>
+          GitHub
+        </a>
+        <Link href="/disclaimer" className={linkStyle}>
+          Disclaimer
+        </Link>
+      </div>
+      <div className="mt-10 max-w-[52em] space-y-3 text-[15px] text-[#c9d0e4]">
         <SiteDisclaimer />
+        <p>
+          Mark Woods, Chief Product Officer @ Bullish. &copy; {new Date().getFullYear()}. All rights
+          reserved.
+        </p>
       </div>
     </footer>
   );

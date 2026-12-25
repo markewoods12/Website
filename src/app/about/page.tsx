@@ -1,5 +1,8 @@
 import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
+import BandRow from "@/components/BandRow";
+import PageHeader from "@/components/PageHeader";
+import Section from "@/components/Section";
 
 export const metadata = pageMetadata({
   title: "About",
@@ -81,27 +84,11 @@ const education = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-4xl px-6 py-24">
-      {/* Page header */}
-      <div className="mb-16 border-b border-border pb-12">
-        <span className="font-mono text-[10px] tracking-widest uppercase text-accent/60 block mb-4">
-          About
-        </span>
-        <h1
-          className="font-heading italic text-foreground"
-          style={{ fontSize: "clamp(3rem, 8vw, 5rem)", lineHeight: "0.95" }}
-        >
-          Mark Woods
-        </h1>
-      </div>
+    <>
+      <PageHeader title="Mark Woods" />
 
-      {/* Bio */}
-      <section className="mb-20">
-        <div className="flex items-center gap-4 mb-8 border-b border-border pb-4">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-accent/40">01</span>
-          <h2 className="font-heading text-2xl italic text-foreground">Background</h2>
-        </div>
-        <div className="space-y-4 text-base leading-relaxed text-muted max-w-2xl">
+      <Section title="Background">
+        <div className="space-y-5 text-xl leading-[1.55]">
           <p>
             I&apos;m Chief Product Officer at Bullish, based in Radford, Virginia.
           </p>
@@ -128,7 +115,7 @@ export default function AboutPage() {
             PPD managing financial systems and large project portfolios, then built the product
             management function at Block.one from scratch. I joined Bullish as a VP and was Head of
             Product when the exchange had its{" "}
-            <Link href="/ipo" className="text-accent/80 hover:text-accent transition-colors">
+            <Link href="/ipo" className="link">
               NYSE IPO in August 2025
             </Link>
             .
@@ -138,130 +125,83 @@ export default function AboutPage() {
             with The First Tee, which focuses on youth development through golf.
           </p>
         </div>
-      </section>
+      </Section>
 
-      {/* What I Believe */}
-      <section className="mb-20">
-        <div className="flex items-center gap-4 mb-8 border-b border-border pb-4">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-accent/40">02</span>
-          <h2 className="font-heading text-2xl italic text-foreground">What I Believe</h2>
-        </div>
-        <ul className="space-y-5">
-          {convictions.map((conviction, i) => (
-            <li key={i} className="flex gap-5">
-              <span className="font-mono text-accent/40 text-[10px] mt-1.5 shrink-0">◆</span>
-              <p className="text-base leading-relaxed text-muted">{conviction}</p>
-            </li>
+      <Section title="What I Believe">
+        <ul className="space-y-6 text-[clamp(21px,1.9vw,26px)] leading-[1.4]">
+          {convictions.map((conviction) => (
+            <li key={conviction}>{conviction}</li>
           ))}
         </ul>
-      </section>
+      </Section>
 
-      {/* Experience */}
-      <section className="mb-20">
-        <div className="flex items-center gap-4 mb-8 border-b border-border pb-4">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-accent/40">03</span>
-          <h2 className="font-heading text-2xl italic text-foreground">Experience</h2>
-        </div>
-        <div className="space-y-0">
-          {experience.map((role, i) => (
-            <div
-              key={i}
-              className="group relative border-b border-border py-8 last:border-b-0"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-                <div>
-                  <h3 className="font-heading text-lg italic text-foreground">{role.title}</h3>
-                  <div className="flex items-center gap-2 mt-1 flex-wrap">
-                    <span className="font-mono text-[10px] tracking-wider uppercase text-accent">
-                      {role.companyUrl ? (
-                        <a
-                          href={role.companyUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="hover:text-accent-light transition-colors"
-                        >
-                          {role.company}
-                        </a>
-                      ) : (
-                        role.company
-                      )}
-                    </span>
-                    {role.irUrl && (
-                      <>
-                        <span className="text-border">·</span>
-                        <a
-                          href={role.irUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-mono text-[10px] tracking-wider uppercase text-muted/60 hover:text-accent transition-colors"
-                        >
-                          Investor Relations
-                        </a>
-                      </>
+      <section className="pt-12 md:pt-16">
+        <h2 className="title-md wrap mb-8">Experience</h2>
+        <ul>
+          {experience.map((role) => (
+            <BandRow
+              key={role.company + role.period}
+              label={
+                <>
+                  <h3 className="text-2xl leading-tight font-semibold">{role.title}</h3>
+                  <p className="mt-2 text-lg leading-snug">
+                    {role.companyUrl ? (
+                      <a
+                        href={role.companyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-[0.2em] hover:decoration-2"
+                      >
+                        {role.company}
+                      </a>
+                    ) : (
+                      role.company
                     )}
-                    <span className="text-border">·</span>
-                    <span className="font-mono text-[10px] tracking-wider text-muted/60">
-                      {role.location}
-                    </span>
-                  </div>
-                </div>
-                <span className="font-mono text-[10px] tracking-wider uppercase text-muted/50 shrink-0">
-                  {role.period}
-                </span>
-              </div>
-              <p className="text-sm leading-relaxed text-muted">{role.description}</p>
-            </div>
+                  </p>
+                  <p className="mt-2 text-base leading-snug">{role.period}</p>
+                </>
+              }
+            >
+              <p>{role.description}</p>
+              <p className="mt-3 text-base text-muted">{role.location}</p>
+              {role.irUrl && (
+                <p className="mt-1 text-base">
+                  <a href={role.irUrl} target="_blank" rel="noopener noreferrer" className="link">
+                    Investor Relations
+                  </a>
+                </p>
+              )}
+            </BandRow>
           ))}
-        </div>
-
-        {/* Earlier roles — one sentence */}
-        <div className="mt-8 pt-8 border-t border-border">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-muted/40 block mb-4">
-            Earlier
-          </span>
-          <p className="text-sm leading-relaxed text-muted max-w-2xl">
+          <BandRow label={<h3 className="text-2xl leading-tight font-semibold">Earlier</h3>}>
+          <p>
             Earlier career at PPD across finance and project management roles (2008–2017), including
             Senior Financial Analyst in FP&amp;A, Project Cost Analyst, Associate Financial Systems
             Analyst, and several implementation-focused roles. Also founded and operated 12Logics
             LLC (2016–2019), a boutique consultancy in blockchain, software implementation, and financial systems.
             Prior to PPD: Associate at UBS Financial Services (2007–2008).
           </p>
-        </div>
+          </BandRow>
+        </ul>
       </section>
 
-      {/* Education */}
-      <section className="mb-20">
-        <div className="flex items-center gap-4 mb-8 border-b border-border pb-4">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-accent/40">04</span>
-          <h2 className="font-heading text-2xl italic text-foreground">Education</h2>
-        </div>
-        <div className="space-y-8">
+      <section className="pt-14 pb-12 md:pt-24 md:pb-16">
+        <h2 className="title-md wrap mb-8">Education</h2>
+        <ul>
           {education.map((degree) => (
-            <div
+            <BandRow
               key={degree.name}
-              className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2"
+              label={<h3 className="text-2xl leading-tight font-semibold">{degree.name}</h3>}
             >
-              <div>
-                <h3 className="font-heading text-lg italic text-foreground">{degree.name}</h3>
-                <span className="font-mono text-[10px] tracking-wider uppercase text-accent">
-                  Virginia Tech
-                </span>
-              </div>
-              <span className="font-mono text-[10px] tracking-wider uppercase text-muted shrink-0">
-                {degree.period}
-              </span>
-            </div>
+              <p>Virginia Tech</p>
+              <p className="mt-1 text-base text-muted">{degree.period}</p>
+            </BandRow>
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* Holdings Disclosure */}
-      <section>
-        <div className="flex items-center gap-4 mb-6 border-b border-border pb-4">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-accent/40">05</span>
-          <h2 className="font-heading text-2xl italic text-foreground">Holdings Disclosure</h2>
-        </div>
-        <div className="space-y-3 text-sm leading-relaxed text-muted/70 max-w-2xl">
+      <Section title="Holdings Disclosure">
+        <div className="space-y-4">
           <p>
             I personally hold positions in various digital assets, including bitcoin (BTC) and
             ether (ETH). I may hold other digital assets from time to time. My holdings may change
@@ -270,12 +210,12 @@ export default function AboutPage() {
           <p>
             Nothing on this site constitutes investment advice or a recommendation to buy, sell, or
             hold any asset.{" "}
-            <Link href="/disclaimer" className="text-accent/70 hover:text-accent transition-colors">
-              Full disclaimer →
+            <Link href="/disclaimer" className="link">
+              Full disclaimer
             </Link>
           </p>
         </div>
-      </section>
-    </div>
+      </Section>
+    </>
   );
 }

@@ -2,45 +2,75 @@
 @plugin "@tailwindcss/typography";
 
 @theme inline {
-  --color-background: #09090b;
-  --color-foreground: #f2ede4;
-  --color-accent: #e8a73a;
-  --color-accent-light: #f5bc50;
-  --color-muted: #9e9a93;
-  --color-border: #222018;
-  --color-card: #111113;
-  --color-card-hover: #161419;
-  --font-heading: var(--font-fraunces);
-  --font-sans: var(--font-jakarta);
-  --font-mono: var(--font-dm-mono);
+  --color-background: #ffffff;
+  --color-foreground: #10162b;
+  --color-accent: #2a35b8;
+  --color-mist: #e8ecf4;
+  --color-muted: #454d66;
+  --font-sans: var(--font-schibsted);
 }
 
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-jakarta), system-ui, sans-serif;
+:root {
+  /* Page margin. Grows on very wide screens so content stays within 1440px. */
+  --gutter: max(clamp(20px, 5vw, 72px), calc((100vw - 1440px) / 2 + 72px));
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-::selection {
-  background: rgba(232, 167, 58, 0.25);
+body {
+  background: var(--color-background);
   color: var(--color-foreground);
+  font-family: var(--font-schibsted), Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
 }
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: #ffffff;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+@utility wrap {
+  padding-inline: var(--gutter);
+}
+
+@utility link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-thickness: 2px;
   }
 }
 
-.animate-fade-up {
-  animation: fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+@utility title-lg {
+  font-size: clamp(40px, 6vw, 84px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+@utility title-md {
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

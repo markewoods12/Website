@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import Hero from "@/components/Hero";
-import BlogPostCard from "@/components/BlogPostCard";
-import { getAllPosts } from "@/lib/blog";
 import Image from "next/image";
 import Link from "next/link";
+import BlogPostCard from "@/components/BlogPostCard";
+import CareerBand from "@/components/CareerBand";
+import Hero from "@/components/Hero";
+import Section from "@/components/Section";
+import { getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -13,86 +15,75 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <CareerBand />
 
-      {/* Bullish IPO Highlight — slot 2 */}
-      <section className="mx-auto max-w-6xl px-6 py-14">
-        <Link href="/ipo" className="group block border border-border bg-card rounded-sm overflow-hidden transition-all duration-300 hover:border-accent/25 hover:bg-card-hover">
-          <div className="grid md:grid-cols-2 gap-0">
-            <div className="relative h-64 md:h-auto">
-              <Image
-                src="/images/ipo-opening-bell.webp"
-                alt="Bullish NYSE Opening Bell"
-                fill
-                className="object-cover"
-                unoptimized
-              />
-            </div>
-            <div className="p-8 flex flex-col justify-center">
-              <span className="font-mono text-[10px] tracking-widest uppercase text-accent/60 block mb-3">
-                August 13, 2025
-              </span>
-              <h3 className="font-heading text-2xl italic text-foreground mb-3">
-                Bullish Goes Public
-              </h3>
-              <p className="text-sm leading-relaxed text-muted mb-4">
-                $BLSH listed on the NYSE, and our team rang the Opening Bell at 11 Wall Street.
-              </p>
-              <span className="font-mono text-[10px] tracking-widest uppercase text-accent/70 group-hover:text-accent transition-colors">
-                View photos →
-              </span>
-            </div>
-          </div>
-        </Link>
-      </section>
-
-      {/* Latest Writing */}
-      {latestPosts.length > 0 && (
-        <section className="mx-auto max-w-6xl px-6 py-14">
-          <div className="mb-8 flex items-end justify-between border-b border-border pb-6">
-            <div>
-              <span className="font-mono text-[10px] tracking-widest uppercase text-accent/60 block mb-2">
-                01
-              </span>
-              <h2 className="font-heading text-3xl italic text-foreground">
-                Latest Writing
-              </h2>
-            </div>
-            <Link
-              href="/writing"
-              className="font-mono text-[10px] tracking-widest uppercase text-muted transition-colors hover:text-accent"
-            >
-              View all →
+      <div className="md:py-12">
+        <Section title="Product management before the term took off">
+          <div className="space-y-5 text-xl leading-[1.55]">
+          <p>
+            I started down the path of getting an engineering degree, but my real strength was
+            bridging the technical and non-technical worlds. I finished in economics with a computer
+            science minor, and later went back for a master&apos;s in information technology.
+          </p>
+          <p>
+            It became the niche I carved out for myself, and I&apos;ve worked in it my whole career.
+            Now it&apos;s a formal discipline, and I lead it at Bullish.
+          </p>
+          <p>
+            Outside of work, I&apos;ve spent more than 20 years as a volunteer mentor and coach with
+            The First Tee, which focuses on youth development through golf.
+          </p>
+          <p>
+            <Link href="/about" className="link">
+              Read more about me
             </Link>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {latestPosts.map((post) => (
-              <BlogPostCard key={post.slug} post={post} />
-            ))}
-          </div>
-        </section>
-      )}
+          </p>
+        </div>
+        </Section>
+      </div>
 
-      {/* About Teaser */}
-      <section className="mx-auto max-w-6xl px-6 py-14">
-        <div className="border border-border bg-card rounded-sm p-8 md:p-12">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-accent/60 block mb-6">
-            02
-          </span>
-          <p className="font-heading text-2xl italic text-foreground leading-snug mb-6 max-w-2xl">
-            My real strength is bridging the technical and non-technical worlds.
-          </p>
-          <p className="text-base leading-relaxed text-muted mb-6 max-w-2xl">
-            I&apos;m Chief Product Officer at Bullish. Before that I worked in blockchain
-            infrastructure at Block.one, and earlier in enterprise software and clinical research.
-          </p>
-          <Link
-            href="/about"
-            className="font-mono text-[11px] tracking-widest uppercase text-accent transition-colors hover:text-accent-light"
-          >
-            Read more →
-          </Link>
+      <section>
+        <figure>
+          <Image
+            src="/images/ipo-trading-floor-team.webp"
+            alt="Bullish team on the NYSE bell podium, with the trading floor below"
+            width={1200}
+            height={800}
+            className="aspect-[3/2] w-full object-cover object-[50%_60%] md:aspect-[2/1]"
+            unoptimized
+          />
+          <figcaption className="wrap pt-3 text-base">9:31 AM. One minute after the bell.</figcaption>
+        </figure>
+        <div className="md:pb-12">
+          <Section title="Bullish Goes Public">
+            <div className="space-y-4 text-xl leading-[1.55]">
+            <p>
+              On August 13, 2025, $BLSH listed on the NYSE, and our team rang the Opening Bell at 11
+              Wall Street.
+            </p>
+            <p>
+              <Link href="/ipo" className="link">
+                View photos
+              </Link>
+            </p>
+          </div>
+          </Section>
         </div>
       </section>
+
+      {latestPosts.length > 0 && (
+        <section className="wrap bg-mist py-12 md:py-20">
+          <h2 className="title-md mb-5">Writing</h2>
+          {latestPosts.map((post) => (
+            <BlogPostCard key={post.slug} post={post} compact />
+          ))}
+          <p className="mt-5">
+            <Link href="/writing" className="link">
+              View all
+            </Link>
+          </p>
+        </section>
+      )}
     </>
   );
 }

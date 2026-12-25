@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getAllSlugs, getPostBySlug } from "@/lib/blog";
+import { formatDate, getAllSlugs, getPostBySlug } from "@/lib/blog";
 import MDXContent from "@/components/MDXContent";
 import PostDisclaimer from "@/components/PostDisclaimer";
 import Link from "next/link";
@@ -35,59 +35,26 @@ export default async function WritingPostPage({ params }: Props) {
     | "none";
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-24">
-      <Link
-        href="/writing"
-        className="font-mono text-[10px] tracking-widest uppercase text-muted transition-colors hover:text-accent mb-12 inline-flex items-center gap-2"
-      >
-        ← Back to Writing
+    <article className="wrap pt-8 pb-16 md:pt-16 md:pb-28">
+      <Link href="/writing" className="link">
+        Back to Writing
       </Link>
+      <header className="mt-10 mb-12 md:mb-16">
+        <h1 className="max-w-[18ch] text-[clamp(36px,5vw,68px)] leading-[1.05] font-semibold tracking-[-0.028em]">
+          {post.title}
+        </h1>
+        <p className="mt-6 text-muted">
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
+          {post.readingTime && <span className="ml-5">{post.readingTime}</span>}
+          {post.pinned && <span className="ml-5 font-semibold text-accent">Featured</span>}
+        </p>
+        <p className="mt-1 text-base text-muted">{post.tags.join(", ")}</p>
+      </header>
 
-      <article className="mt-12">
-        <header className="mb-12 border-b border-border pb-12">
-          <div className="flex flex-wrap items-center gap-3 mb-5">
-            {post.pinned && (
-              <>
-                <span className="font-mono text-[9px] tracking-wider uppercase px-2 py-0.5 text-accent border border-accent/30 bg-accent/10">
-                  Featured
-                </span>
-                <span className="text-border font-mono text-[10px]">·</span>
-              </>
-            )}
-            <time className="font-mono text-[10px] tracking-wider uppercase text-muted">
-              {post.date}
-            </time>
-            {post.readingTime && (
-              <>
-                <span className="text-border font-mono text-[10px]">·</span>
-                <span className="font-mono text-[10px] tracking-wider uppercase text-muted">
-                  {post.readingTime}
-                </span>
-              </>
-            )}
-          </div>
-          <h1
-            className="font-heading italic text-foreground leading-tight mb-6"
-            style={{ fontSize: "clamp(2rem, 5vw, 3rem)" }}
-          >
-            {post.title}
-          </h1>
-          <div className="flex flex-wrap gap-1.5">
-            {post.tags.map((tag) => (
-              <span
-                key={tag}
-                className="font-mono text-[10px] tracking-wider uppercase px-2 py-0.5 text-accent border border-accent/20 bg-accent/5"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </header>
-
+      <div className="max-w-[36em] text-xl leading-[1.6]">
         <MDXContent source={post.content} />
-
         <PostDisclaimer variant={disclaimerVariant} />
-      </article>
-    </div>
+      </div>
+    </article>
   );
 }
