@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Now",
   description: "What Mark Woods is focused on right now — February 2026.",
-};
+  path: "/now",
+});
 
 const sections = [
   {

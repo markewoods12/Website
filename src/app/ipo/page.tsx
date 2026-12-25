@@ -1,31 +1,32 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Bullish NYSE IPO",
   description:
     "Bullish (BLSH) listed on the New York Stock Exchange on August 13, 2025. A look back at opening bell day.",
-};
+  path: "/ipo",
+});
 
 const photos = [
   {
-    src: "/Bullish-OB-Photo-CC-20250813-200.jpg",
+    src: "/images/ipo-team-outside-nyse.webp",
     alt: "Bullish team outside the NYSE with 'The future is Bullish' banner",
     caption: "The team outside 11 Wall Street — banner hanging, energy high.",
   },
   {
-    src: "/Bullish-OB-Photo--20250813-CC-PRESS-70.jpg",
+    src: "/images/ipo-opening-bell.webp",
     alt: "Bullish leadership ringing the NYSE Opening Bell",
     caption: "Ringing the Opening Bell. $BLSH is officially live.",
   },
   {
-    src: "/Bullish-OB-Photo--20250813-CC-PRESS-61.jpg",
+    src: "/images/ipo-trading-floor-team.webp",
     alt: "Bullish team on the NYSE trading floor",
     caption: "Trading floor, 9:31 AM — first trade is in.",
   },
   {
-    src: "/HR-Bullish-OB-Photo-20250813-ACJ-PRESS-44.jpg",
+    src: "/images/ipo-trading-floor.webp",
     alt: "NYSE trading floor decorated with Bullish branding",
     caption: "The floor, lit up in Bullish blue.",
   },

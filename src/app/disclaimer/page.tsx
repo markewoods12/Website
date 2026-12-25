@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Disclaimer",
   description: "Disclaimer and disclosure for markewoods.com.",
-};
+  path: "/disclaimer",
+});
 
 export default function DisclaimerPage() {
   return (
@@ -100,10 +101,10 @@ export default function DisclaimerPage() {
           <p>
             If you have questions about this disclaimer, you can reach me at{" "}
             <a
-              href="mailto:hello@markewoods.com"
+              href="mailto:contact.markewoods@gmail.com"
               className="text-accent/80 hover:text-accent transition-colors"
             >
-              hello@markewoods.com
+              contact.markewoods@gmail.com
             </a>
             .
           </p>

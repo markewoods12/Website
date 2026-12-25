@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import BlogPostCard from "@/components/BlogPostCard";
 import { getAllPosts } from "@/lib/blog";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Writing",
   description:
     "Mark Woods writes about digital assets, AI and product management, and leadership. First-person, opinionated, no fluff.",
-};
+  path: "/writing",
+});
 
 export default function WritingPage() {
   const posts = getAllPosts();

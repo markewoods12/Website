@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import ContactForm from "./ContactForm";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Contact",
   description: "Get in touch with Mark Woods.",
-};
+  path: "/contact",
+});
 
 const socials = [
   { label: "GitHub", href: "https://github.com/markewoods12" },
@@ -47,10 +48,10 @@ export default function ContactPage() {
                 Email
               </p>
               <a
-                href="mailto:hello@markewoods.com"
+                href="mailto:contact.markewoods@gmail.com"
                 className="text-foreground transition-colors hover:text-accent"
               >
-                hello@markewoods.com
+                contact.markewoods@gmail.com
               </a>
             </div>
             <div>

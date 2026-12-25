@@ -35,7 +35,7 @@ export default function Hero() {
             }}
           >
             <Image
-              src="/WoodsHeadshots-24.jpg"
+              src="/images/mark-woods.webp"
               alt="Mark Woods"
               fill
               sizes="(max-width: 768px) 160px, 192px"
@@ -48,10 +48,10 @@ export default function Hero() {
         </div>
 
         <p
-          className="font-mono mb-8 text-[13px] tracking-[0.3em] text-accent uppercase animate-fade-up"
+          className="font-mono mb-8 text-[12px] tracking-[0.15em] sm:text-[13px] sm:tracking-[0.3em] text-accent uppercase animate-fade-up"
           style={{ animationDelay: "80ms" }}
         >
-          ◆ Head of Product · Bullish ◆
+          Chief Product Officer · Bullish
         </p>
 
         <h1
@@ -92,17 +92,6 @@ export default function Hero() {
             What I&apos;m Doing Now
           </Link>
         </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-up"
-        style={{ animationDelay: "700ms" }}
-      >
-        <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-muted/40">
-          Scroll
-        </span>
-        <div className="h-8 w-px bg-gradient-to-b from-border to-transparent" />
       </div>
     </section>
   );

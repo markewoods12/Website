@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Speaking",
   description:
     "Mark Woods speaks on digital assets, product management in regulated industries, AI and product, and building high-performing teams.",
-};
+  path: "/speaking",
+});
 
 const topics = [
   {
