@@ -69,9 +69,8 @@ export default function Hero() {
           className="mb-10 max-w-xl mx-auto text-base leading-relaxed text-muted animate-fade-up"
           style={{ animationDelay: "260ms" }}
         >
-          I&apos;ve spent 15 years building at the intersection of finance and
-          technology. Now I run product at Bullish — the digital asset exchange
-          that rang the NYSE Opening Bell in August 2025. I write about what
+          I&apos;ve spent nearly 20 years working in finance and technology. Now I run product at
+          Bullish, the digital asset exchange that went public on the NYSE in August 2025. I write about what
           I&apos;m learning.
         </p>
 

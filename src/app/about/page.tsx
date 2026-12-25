@@ -4,16 +4,16 @@ import Link from "next/link";
 export const metadata = pageMetadata({
   title: "About",
   description:
-    "Mark Woods — Chief Product Officer at Bullish. 15+ years at the intersection of finance, technology, and digital assets.",
+    "Mark Woods is Chief Product Officer at Bullish, with nearly 20 years in finance, technology, and digital assets.",
   path: "/about",
 });
 
 const convictions = [
-  "Regulated industries can move fast — the constraint is usually culture, not compliance.",
-  "The exchange that wins in digital assets will win on trust, not fees. Reliability is the moat.",
-  "AI is a multiplier, not a replacement. The product managers who thrive are the ones who keep their judgment while delegating the rest.",
+  "Regulated industries can move fast. The constraint is usually culture, not compliance.",
+  "The exchange that wins in digital assets will win on trust and reliability, not fees.",
+  "AI is a multiplier, not a replacement. The product managers who thrive will keep the judgment calls and delegate the rest.",
   "Great products are built by people who care more about the outcome than the process.",
-  "Writing publicly makes you a better thinker. The discipline of explaining forces the gaps to show up.",
+  "Writing publicly makes you a better thinker, because explaining something shows you the gaps.",
 ];
 
 const experience = [
@@ -35,7 +35,16 @@ const experience = [
     location: "Radford, VA (remote)",
     period: "Jan 2022 — Dec 2026",
     description:
-      "Led the Product Management and Product Design organizations across all of Bullish Group — Bullish Exchange, CoinDesk Media, CoinDesk Data, and CoinDesk Indices — including through the exchange's NYSE IPO in August 2025 ($BLSH).",
+      "Led the Product Management and Product Design organizations across all of Bullish Group (Bullish Exchange, CoinDesk Insights, CoinDesk Data, and CoinDesk Indices), including through the exchange's NYSE IPO in August 2025 ($BLSH).",
+  },
+  {
+    title: "Vice President, Product Management",
+    company: "Bullish",
+    companyUrl: "https://bullish.com",
+    location: "Blacksburg, VA",
+    period: "Jul 2021 — Dec 2021",
+    description:
+      "Led multiple teams building the blockchain-based systems supporting the Bullish exchange platform, including Custody, Authentication & Authorization, and Core Blockchain, while also supporting Block.one.",
   },
   {
     title: "Vice President, Product Management",
@@ -43,7 +52,7 @@ const experience = [
     location: "Blacksburg, VA",
     period: "Nov 2019 — Dec 2021",
     description:
-      "Defined and operated the Block.one Product Management Process. Built and managed teams of Product Managers, Business Analysts, and UX designers. Drove the internal five-quarter Product Roadmap across all product lines. Transitioned to Bullish VP PM role as the exchange was built out.",
+      "Defined and operated the Block.one Product Management Process. Built and managed teams of Product Managers, Business Analysts, and UX designers. Drove the internal five-quarter Product Roadmap across all product lines.",
   },
   {
     title: "Director, Finance Innovation",
@@ -51,7 +60,22 @@ const experience = [
     location: "Wilmington, NC",
     period: "Aug 2017 — Oct 2019",
     description:
-      "Owned product and release management, roadmaps, and software implementations across the GCD Finance organization — PPD's largest business unit by revenue. Led major initiatives including an ASC 605-to-606 systems conversion, a cloud-native month-end controls platform, and an Oracle Cloud ERP implementation.",
+      "Owned product and release management, roadmaps, and software implementations across the GCD Finance organization, PPD's largest business unit by revenue. Led major initiatives including an ASC 605-to-606 systems conversion, a cloud-native month-end controls platform, and an Oracle Cloud ERP implementation.",
+  },
+];
+
+const education = [
+  {
+    name: "Master’s Degree, Information Technology",
+    period: "2017 — 2020",
+  },
+  {
+    name: "B.A. Economics",
+    period: "December 2007",
+  },
+  {
+    name: "Minor, Computer Science & Business",
+    period: "December 2007",
   },
 ];
 
@@ -79,34 +103,39 @@ export default function AboutPage() {
         </div>
         <div className="space-y-4 text-base leading-relaxed text-muted max-w-2xl">
           <p>
-            I&apos;m Mark Woods — Chief Product Officer at Bullish, based in Radford, Virginia.
+            I&apos;m Chief Product Officer at Bullish, based in Radford, Virginia.
           </p>
           <p>
-            I lead Product Management and Product Design across the full breadth of Bullish Group:
-            Bullish Exchange (a regulated digital asset exchange), CoinDesk Media, CoinDesk Data,
-            and CoinDesk Indices. It&apos;s a scope I&apos;ve spent 15 years building toward — one
-            role spanning a regulated exchange, the world&apos;s most trusted crypto media brand,
-            institutional-grade market data, and benchmark indices referenced by ETFs globally.
+            I lead Product Management and Product Design across Bullish Group: Bullish Exchange (a
+            regulated digital asset exchange), CoinDesk Insights, CoinDesk Data, and CoinDesk
+            Indices. One role covers an exchange, a crypto media brand, institutional market data,
+            and benchmark indices used by ETFs around the world. I&apos;ve spent my career building
+            toward it.
           </p>
           <p>
-            My path here ran through enterprise software, clinical research, blockchain
-            infrastructure, and the early days of institutional-grade crypto. I spent years at PPD
-            managing financial systems and large-scale project portfolios. Then Block.one, where I
-            built the product management function from scratch during the peak of blockchain
-            ambition. Then Bullish — first as VP, then as Head of Product through the
-            exchange&apos;s{" "}
+            I started down the path of getting an engineering degree, but my real strength was
+            bridging the technical and non-technical worlds. I finished in economics with a
+            computer science minor, and later went back for a master&apos;s in information
+            technology.
+          </p>
+          <p>
+            What I was doing was basically product management before the term really took off. It
+            became the niche I carved out for myself, and I&apos;ve worked in it my whole career.
+            Now it&apos;s a formal discipline, and I lead it at Bullish.
+          </p>
+          <p>
+            Before crypto, I worked in enterprise software and clinical research. I spent years at
+            PPD managing financial systems and large project portfolios, then built the product
+            management function at Block.one from scratch. I joined Bullish as a VP and was Head of
+            Product when the exchange had its{" "}
             <Link href="/ipo" className="text-accent/80 hover:text-accent transition-colors">
               NYSE IPO in August 2025
             </Link>
             .
           </p>
           <p>
-            The through-line: complex systems, long time horizons, and the discipline to ship
-            products that actually work at scale.
-          </p>
-          <p>
-            Outside of work, I&apos;ve spent 20+ years volunteering as a mentor and coach with
-            The First Tee, an organization focused on youth development through golf.
+            Outside of work, I&apos;ve spent more than 20 years as a volunteer mentor and coach
+            with The First Tee, which focuses on youth development through golf.
           </p>
         </div>
       </section>
@@ -194,7 +223,7 @@ export default function AboutPage() {
             Earlier career at PPD across finance and project management roles (2008–2017), including
             Senior Financial Analyst in FP&amp;A, Project Cost Analyst, Associate Financial Systems
             Analyst, and several implementation-focused roles. Also founded and operated 12Logics
-            LLC (2016–2019), a boutique consultancy in software implementation and financial systems.
+            LLC (2016–2019), a boutique consultancy in blockchain, software implementation, and financial systems.
             Prior to PPD: Associate at UBS Financial Services (2007–2008).
           </p>
         </div>
@@ -206,16 +235,23 @@ export default function AboutPage() {
           <span className="font-mono text-[10px] tracking-widest uppercase text-accent/40">04</span>
           <h2 className="font-heading text-2xl italic text-foreground">Education</h2>
         </div>
-        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-          <div>
-            <h3 className="font-heading text-lg italic text-foreground">Virginia Tech</h3>
-            <span className="font-mono text-[10px] tracking-wider uppercase text-accent">
-              B.A. Economics — College of Arts and Science
-            </span>
-          </div>
-          <span className="font-mono text-[10px] tracking-wider uppercase text-muted/50">
-            December 2007 · Blacksburg, VA
-          </span>
+        <div className="space-y-8">
+          {education.map((degree) => (
+            <div
+              key={degree.name}
+              className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2"
+            >
+              <div>
+                <h3 className="font-heading text-lg italic text-foreground">{degree.name}</h3>
+                <span className="font-mono text-[10px] tracking-wider uppercase text-accent">
+                  Virginia Tech
+                </span>
+              </div>
+              <span className="font-mono text-[10px] tracking-wider uppercase text-muted shrink-0">
+                {degree.period}
+              </span>
+            </div>
+          ))}
         </div>
       </section>
 

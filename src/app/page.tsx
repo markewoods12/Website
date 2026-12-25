@@ -35,8 +35,7 @@ export default function Home() {
                 Bullish Goes Public
               </h3>
               <p className="text-sm leading-relaxed text-muted mb-4">
-                $BLSH listed on the NYSE. After years of building, our team rang the Opening Bell
-                at 11 Wall Street. A milestone worth remembering.
+                $BLSH listed on the NYSE, and our team rang the Opening Bell at 11 Wall Street.
               </p>
               <span className="font-mono text-[10px] tracking-widest uppercase text-accent/70 group-hover:text-accent transition-colors">
                 View photos →
@@ -79,15 +78,12 @@ export default function Home() {
           <span className="font-mono text-[10px] tracking-widest uppercase text-accent/60 block mb-6">
             02
           </span>
-          <blockquote className="font-heading text-2xl italic text-foreground leading-snug mb-6 max-w-2xl">
-            &ldquo;I&apos;ve spent 15 years at the intersection of finance, technology, and
-            the messy reality of building products that actually work.&rdquo;
-          </blockquote>
+          <p className="font-heading text-2xl italic text-foreground leading-snug mb-6 max-w-2xl">
+            My real strength is bridging the technical and non-technical worlds.
+          </p>
           <p className="text-base leading-relaxed text-muted mb-6 max-w-2xl">
-            Chief Product Officer at Bullish. Former Block.one. The path ran through enterprise software,
-            clinical research, blockchain infrastructure, and the early days of institutional-grade
-            crypto — before landing here, building the exchange that went public on the NYSE in
-            August 2025.
+            I&apos;m Chief Product Officer at Bullish. Before that I worked in blockchain
+            infrastructure at Block.one, and earlier in enterprise software and clinical research.
           </p>
           <Link
             href="/about"

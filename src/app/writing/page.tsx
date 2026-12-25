@@ -5,7 +5,7 @@ import { getAllPosts } from "@/lib/blog";
 export const metadata = pageMetadata({
   title: "Writing",
   description:
-    "Mark Woods writes about digital assets, AI and product management, and leadership. First-person, opinionated, no fluff.",
+    "Mark Woods writes about digital assets, AI and product management, and leadership.",
   path: "/writing",
 });
 
@@ -27,8 +27,8 @@ export default function WritingPage() {
           Writing
         </h1>
         <p className="text-base leading-relaxed text-muted mt-6 max-w-2xl">
-          Essays on digital assets, AI-powered product management, and what it takes to ship
-          products in regulated industries. First-person. Opinionated. No fluff.
+          My essays on digital assets, AI in product management, and shipping products in regulated
+          industries.
         </p>
       </div>
 

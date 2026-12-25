@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/data/projects";
@@ -5,14 +6,11 @@ import { projects } from "@/data/projects";
 export const metadata = pageMetadata({
   title: "Work",
   description:
-    "Product leadership at scale — from a regulated digital asset exchange to the world's most trusted crypto media brand.",
+    "Products Mark Woods has led at Bullish and CoinDesk.",
   path: "/work",
 });
 
 export default function WorkPage() {
-  const leadership = projects.filter((p) => p.section === "leadership");
-  const personal = projects.filter((p) => p.section === "personal");
-
   return (
     <div className="mx-auto max-w-6xl px-6 py-24">
       <div className="mb-16 border-b border-border pb-12">
@@ -26,9 +24,7 @@ export default function WorkPage() {
           What I&apos;ve Built
         </h1>
         <p className="text-base leading-relaxed text-muted mt-6 max-w-2xl">
-          Product leadership at scale — from a regulated digital asset exchange to the world&apos;s
-          most trusted crypto media brand. And personal projects at the intersection of AI and
-          market intelligence.
+          The products I&apos;ve led, from a regulated digital asset exchange to a crypto media brand.
         </p>
       </div>
 
@@ -39,7 +35,7 @@ export default function WorkPage() {
           <h2 className="font-heading text-2xl italic text-foreground">Product Leadership</h2>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          {leadership.map((project) => (
+          {projects.map((project) => (
             <ProjectCard key={project.title} project={project} />
           ))}
         </div>
@@ -51,11 +47,12 @@ export default function WorkPage() {
           <span className="font-mono text-[10px] tracking-widest uppercase text-accent/40">02</span>
           <h2 className="font-heading text-2xl italic text-foreground">Personal Projects</h2>
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          {personal.map((project) => (
-            <ProjectCard key={project.title} project={project} />
-          ))}
-        </div>
+        <Link
+          href="/projects"
+          className="font-mono text-[11px] tracking-widest uppercase text-accent transition-colors hover:text-accent-light"
+        >
+          In the works →
+        </Link>
       </section>
     </div>
   );

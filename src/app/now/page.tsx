@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Now",
-  description: "What Mark Woods is focused on right now — February 2026.",
+  description: "What Mark Woods is focused on, as of February 2026.",
   path: "/now",
 });
 
@@ -11,36 +11,34 @@ const sections = [
     number: "01",
     title: "Work",
     items: [
-      "Running Product Management and Product Design at Bullish — across Bullish Exchange, CoinDesk Media, CoinDesk Data, and CoinDesk Indices",
-      "Driving the next phase of the Bullish Exchange roadmap: expanding derivatives, deepening institutional infrastructure, and improving UX for sophisticated traders",
-      "Working closely with the CoinDesk teams on editorial product, market data quality, and index methodology improvements",
+      "Running Product Management and Product Design at Bullish, across Bullish Exchange, CoinDesk Insights, CoinDesk Data, and CoinDesk Indices",
+      "Leading the next phase of the Bullish Exchange roadmap: more derivatives, deeper institutional infrastructure, and better UX for sophisticated traders",
+      "Working with the CoinDesk teams on editorial product, market data quality, and index methodology",
     ],
   },
   {
     number: "02",
     title: "Building",
     items: [
-      "A personal AI content engine — automating the gap between raw ideas and polished writing using Claude API and structured prompting",
-      "A crypto market intelligence dashboard to track competitive signals, token flows, and exchange metrics across the industry",
-      "This site — continuously improving the writing workflow and design",
+      "This site, including the design and how I publish my writing",
     ],
   },
   {
     number: "03",
     title: "Writing",
     items: [
-      "Publishing essays about digital asset exchange product strategy — what makes a great exchange, where the industry is headed, and what it takes to build in this space",
-      "Writing about AI tools and how they're actually changing how product managers work (beyond the hype)",
-      "Documenting what I'm learning in public, which is new for me",
+      "Essays about digital asset exchanges: what makes a great one, where the industry is headed, and what it takes to build one",
+      "How AI tools are changing the way product managers work",
+      "Sharing what I'm learning in public, which is new for me",
     ],
   },
   {
     number: "04",
     title: "Beyond Work",
     items: [
-      "Volunteering with The First Tee — 20+ years mentoring youth through golf. Still one of the most important things I do",
+      "Volunteering with The First Tee. I've mentored kids through golf for more than 20 years, and it's still one of the most important things I do",
       "Playing golf (not just mentoring it)",
-      "Based in Radford, Virginia — working remotely with a global team across New York, Hong Kong, and London",
+      "Living in Radford, Virginia, and working remotely with a team across New York, Hong Kong, and London",
     ],
   },
 ];
@@ -97,7 +95,7 @@ export default function NowPage() {
           >
             /now page
           </a>
-          , inspired by Derek Sivers. A snapshot of what I&apos;m focused on at this moment in time.
+          , inspired by Derek Sivers. It&apos;s a snapshot of what I&apos;m focused on.
         </p>
       </div>
     </div>

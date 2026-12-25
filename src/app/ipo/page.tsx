@@ -5,7 +5,7 @@ import Link from "next/link";
 export const metadata = pageMetadata({
   title: "Bullish NYSE IPO",
   description:
-    "Bullish (BLSH) listed on the New York Stock Exchange on August 13, 2025. A look back at opening bell day.",
+    "Bullish (BLSH) listed on the New York Stock Exchange on August 13, 2025. Photos from opening bell day.",
   path: "/ipo",
 });
 
@@ -13,17 +13,17 @@ const photos = [
   {
     src: "/images/ipo-team-outside-nyse.webp",
     alt: "Bullish team outside the NYSE with 'The future is Bullish' banner",
-    caption: "The team outside 11 Wall Street — banner hanging, energy high.",
+    caption: "The team outside 11 Wall Street, under the banner.",
   },
   {
     src: "/images/ipo-opening-bell.webp",
     alt: "Bullish leadership ringing the NYSE Opening Bell",
-    caption: "Ringing the Opening Bell. $BLSH is officially live.",
+    caption: "Ringing the Opening Bell.",
   },
   {
     src: "/images/ipo-trading-floor-team.webp",
-    alt: "Bullish team on the NYSE trading floor",
-    caption: "Trading floor, 9:31 AM — first trade is in.",
+    alt: "Bullish team on the NYSE bell podium, with the trading floor below",
+    caption: "9:31 AM. One minute after the bell.",
   },
   {
     src: "/images/ipo-trading-floor.webp",
@@ -49,10 +49,8 @@ export default function IPOPage() {
         </h1>
         <p className="text-base text-muted leading-relaxed max-w-2xl mt-6">
           On August 13, 2025, Bullish listed on the New York Stock Exchange
-          under ticker <span className="text-accent font-mono">$BLSH</span>.
-          After years of building one of the most technically advanced digital
-          asset exchanges in the world, the team gathered at 11 Wall Street to
-          ring the Opening Bell. Here are some moments from that day.
+          under ticker <span className="text-accent font-mono">$BLSH</span>, and the
+          team gathered at 11 Wall Street to ring the Opening Bell. These photos are from that day.
         </p>
       </div>
 
@@ -81,7 +79,7 @@ export default function IPOPage() {
       {/* Closing */}
       <div className="mt-12 pt-8 border-t border-border text-center">
         <p className="text-sm text-muted leading-relaxed max-w-lg mx-auto mb-6">
-          Proud to lead Product for this team. The future is Bullish.
+          I&apos;m proud to lead product for this team.
         </p>
         <Link
           href="/"

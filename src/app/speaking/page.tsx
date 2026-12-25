@@ -12,27 +12,27 @@ const topics = [
   {
     title: "The Future of Digital Asset Exchanges",
     description:
-      "What separates the exchanges that will define the next decade from those that won't. Architecture, trust, regulatory clarity, and what institutional adoption actually requires from a product perspective.",
+      "What will separate the exchanges that last from the ones that don't, covering architecture, trust, regulation, and what institutions need from the product.",
   },
   {
     title: "Product Management in Regulated Industries",
     description:
-      "How to build and ship fast when compliance is non-negotiable. The frameworks, culture, and decision-making processes that let great teams move without breaking things that matter.",
+      "How to ship fast when compliance is non-negotiable, and the culture and decision-making that make it possible.",
   },
   {
     title: "AI × Product: What's Actually Changing",
     description:
-      "Beyond the hype — what AI is genuinely doing to the product management function, which workflows are being transformed, and what irreducibly human judgment looks like in an AI-augmented organization.",
+      "What AI is doing to product management today: which workflows are changing, and which decisions still need a person.",
   },
   {
     title: "Building High-Performing Product Organizations",
     description:
-      "How to hire, structure, and lead product teams that scale. The processes that work, the ones that just feel like they work, and how to tell the difference before it costs you a year.",
+      "How to hire, structure, and lead product teams as they grow, and how to spot a process that only feels like it works before it costs you a year.",
   },
   {
     title: "Writing and Thinking in Public",
     description:
-      "Why building-in-public is a competitive advantage for executives in technical industries, how to do it responsibly in a regulated environment, and what happens to your thinking when you have to explain it.",
+      "Why executives in technical industries should write publicly, how to do it responsibly in a regulated company, and what explaining your thinking does to it.",
   },
 ];
 
@@ -50,9 +50,9 @@ export default function SpeakingPage() {
           Speaking
         </h1>
         <p className="text-base leading-relaxed text-muted mt-6 max-w-2xl">
-          I speak on digital assets, product management in regulated industries, AI and its real
-          impact on how product teams work, and what it takes to build organizations that ship at
-          scale. Practitioner-level. First-person. No slides full of buzzwords.
+          I speak about digital assets, product management in regulated industries, how AI is changing
+          product teams, and building product organizations. The talks come from my own work, and I
+          leave out the buzzwords.
         </p>
       </div>
 
@@ -79,8 +79,8 @@ export default function SpeakingPage() {
             Invite Me to Speak
           </h2>
           <p className="text-sm leading-relaxed text-muted mb-6">
-            I speak at conferences, company offsites, and private events. If you&apos;re interested
-            in having me present on any of the topics above — or something adjacent — get in touch.
+            I speak at conferences, company offsites, and private events. If you&apos;d
+            like me to talk about one of these topics, or something close to it, get in touch.
           </p>
           <Link
             href="/contact?subject=Speaking"
@@ -98,7 +98,7 @@ export default function SpeakingPage() {
           <h2 className="font-heading text-2xl italic text-foreground">Past Appearances</h2>
         </div>
         <p className="font-mono text-[10px] tracking-wider uppercase text-muted/50">
-          Coming soon — past appearances will be listed here.
+          Coming soon.
         </p>
       </section>
     </div>
