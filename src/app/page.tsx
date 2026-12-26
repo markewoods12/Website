@@ -26,8 +26,8 @@ export default function Home() {
             science minor, and later went back for a master&apos;s in information technology.
           </p>
           <p>
-            It became the niche I carved out for myself, and I&apos;ve worked in it my whole career.
-            Now it&apos;s a formal discipline, and I lead it at Bullish.
+            Working between the two became the niche I carved out for myself, and I&apos;ve done it my
+            whole career. Now it&apos;s a formal discipline, and I lead it at Bullish.
           </p>
           <p>
             Outside of work, I&apos;ve spent more than 20 years as a volunteer mentor and coach with

@@ -12,9 +12,9 @@ export const metadata = pageMetadata({
 });
 
 const convictions = [
-  "Regulated industries can move fast. The constraint is usually culture, not compliance.",
+  "Regulated industries can move fast. When they don't, the reason is usually culture rather than compliance.",
   "The exchange that wins in digital assets will win on trust and reliability, not fees.",
-  "AI is a multiplier, not a replacement. The product managers who thrive will keep the judgment calls and delegate the rest.",
+  "AI multiplies what a product manager can do. The ones who thrive will keep the judgment calls and delegate the rest.",
   "Great products are built by people who care more about the outcome than the process.",
   "Writing publicly makes you a better thinker, because explaining something shows you the gaps.",
 ];
